@@ -33,3 +33,6 @@ Thumbs.db
 *.egg-info/
 dist/
 build/
+
+htmlcov/
+.pytest_cache/

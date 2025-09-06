@@ -2,6 +2,7 @@
 from flask import Flask
 from config import Config
 from extensions import db
+from routes.ml_routes import ml_bp
 
 def create_app():
     app = Flask(__name__)
@@ -24,6 +25,7 @@ def create_app():
     app.register_blueprint(report_bp)
     app.register_blueprint(dept_bp)
     app.register_blueprint(worker_bp, url_prefix="")
+    app.register_blueprint(ml_bp, url_prefix="/ml")
     return app
 
 
