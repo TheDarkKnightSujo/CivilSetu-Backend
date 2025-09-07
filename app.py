@@ -16,6 +16,8 @@ def create_app():
     from routes.report_routes import report_bp
     from routes.department_routes import dept_bp
     from routes.worker_routes import worker_bp
+    from routes.auth_routes import auth_bp
+
 
 
     # Register blueprints with proper prefixes
@@ -24,6 +26,7 @@ def create_app():
     app.register_blueprint(report_bp)
     app.register_blueprint(dept_bp)
     app.register_blueprint(worker_bp, url_prefix="")
+    app.register_blueprint(auth_bp)
     return app
 
 
