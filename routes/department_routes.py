@@ -3,6 +3,7 @@ from flask import Blueprint, jsonify, request
 from models.report_model import Report
 from models.worker_model import Worker
 from models.worker_report_mapping_model import WorkerReportMapping
+from models.department_model import Department 
 from extensions import db
 
 dept_bp = Blueprint("dept_bp", __name__)
@@ -95,3 +96,20 @@ def assign_worker(dept_id, report_id):
         "message": "Worker assigned successfully",
         "mapping": mapping.to_dict()
     }), 201
+
+# 4. Get all departments
+@dept_bp.route("/dept", methods=["GET"])
+def get_all_departments():
+    departments = Department.query.all()
+    dept_list = [
+        {
+            "department_id": dept.department_id,
+            "name": dept.name
+        }
+        for dept in departments
+    ]
+
+    return jsonify({
+        "departments": dept_list,
+        "count": len(dept_list)
+    }), 200
